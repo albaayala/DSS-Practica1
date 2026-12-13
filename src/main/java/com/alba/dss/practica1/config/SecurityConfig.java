@@ -29,6 +29,8 @@ public class SecurityConfig {
 				
 				.requestMatchers(HttpMethod.GET, "/products").permitAll()
 				
+				.requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
+				
 				.requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
 				
 				.requestMatchers(
