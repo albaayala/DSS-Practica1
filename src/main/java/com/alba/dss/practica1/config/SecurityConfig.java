@@ -31,6 +31,10 @@ public class SecurityConfig {
 				
 				.requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
 				
+				.requestMatchers(HttpMethod.POST, "/api/orders").permitAll()
+				
+				.requestMatchers(HttpMethod.GET, "/api/orders").permitAll()
+				
 				.requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
 				
 				.requestMatchers(
@@ -67,7 +71,10 @@ public class SecurityConfig {
 			)
 	
 		.csrf(csrf -> csrf
-				.ignoringRequestMatchers("/h2-console/**")
+				.ignoringRequestMatchers(
+						"/h2-console/**",
+						"/api/orders"
+					)
 				)
 		
 		.headers(headers -> headers
