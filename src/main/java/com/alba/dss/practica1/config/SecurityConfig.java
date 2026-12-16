@@ -31,6 +31,8 @@ public class SecurityConfig {
 				
 				.requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
 				
+				.requestMatchers(HttpMethod.GET, "/api/stores", "/api/stores/**").permitAll()
+				
 				.requestMatchers(HttpMethod.POST, "/api/orders").permitAll()
 				
 				.requestMatchers(HttpMethod.GET, "/api/orders").permitAll()
