@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.core.userdetails.*;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
@@ -31,6 +32,10 @@ public class SecurityConfig {
 				
 				.requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
 				
+				.requestMatchers(HttpMethod.POST, "/api/products").hasRole("ADMIN")
+				
+				.requestMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("ADMIN")
+				
 				.requestMatchers(HttpMethod.GET, "/api/stores", "/api/stores/**").permitAll()
 				
 				.requestMatchers(HttpMethod.POST, "/api/orders").permitAll()
@@ -38,6 +43,8 @@ public class SecurityConfig {
 				.requestMatchers(HttpMethod.GET, "/api/orders").permitAll()
 				
 				.requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
+				
+				.requestMatchers("/api/admin/**").hasRole("ADMIN")
 				
 				.requestMatchers(
 						"/products/add", 
@@ -59,6 +66,7 @@ public class SecurityConfig {
 				.defaultSuccessUrl("/products", false)
 				.permitAll()
 			)
+		.httpBasic(Customizer.withDefaults())	// Para permitir la personilizacion en android
 		// Para que si es una operacion de admin y no se a autenticado, no de 403 si no el login
 		.exceptionHandling(exception -> exception
 			    .authenticationEntryPoint(
@@ -75,7 +83,9 @@ public class SecurityConfig {
 		.csrf(csrf -> csrf
 				.ignoringRequestMatchers(
 						"/h2-console/**",
-						"/api/orders"
+						"/api/orders",
+					    "/api/products",
+					    "/api/products/**"
 					)
 				)
 		
